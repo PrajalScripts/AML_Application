@@ -1,0 +1,172 @@
+{
+  "settings": {
+    "analysis": {
+      "filter": {
+        "phonetic_filter": {
+          "type": "phonetic",
+          "encoder": "doublemetaphone",
+          "replace": false
+        }
+      },
+      "analyzer": {
+        "edge_ngram_analyzer": {
+          "tokenizer": "edge_ngram_tokenizer",
+          "filter": ["lowercase"]
+        },
+        "standard_lowercase": {
+          "tokenizer": "standard",
+          "filter": ["lowercase"]
+        },
+        "phonetic_analyzer": {
+          "tokenizer": "standard",
+          "filter": ["lowercase", "phonetic_filter"]
+        }
+      },
+      "tokenizer": {
+        "edge_ngram_tokenizer": {
+          "type": "edge_ngram",
+          "min_gram": 1,
+          "max_gram": 20,
+          "token_chars": ["letter", "digit"]
+        }
+      }
+    }
+  },
+  "mappings": {
+    "properties": {
+      "firstName": {
+        "type": "text",
+        "fields": {
+          "exact": { "type": "keyword" },
+          "prefix": {
+            "type": "text",
+            "analyzer": "edge_ngram_analyzer",
+            "search_analyzer": "standard_lowercase"
+          },
+          "phonetic": {
+            "type": "text",
+            "analyzer": "phonetic_analyzer"
+          }
+        }
+      },
+      "secondName": {
+        "type": "text",
+        "fields": {
+          "exact": { "type": "keyword" },
+          "phonetic": {
+            "type": "text",
+            "analyzer": "phonetic_analyzer"
+          }
+        }
+      },
+      "thirdName": {
+        "type": "text",
+        "fields": {
+          "exact": { "type": "keyword" },
+          "phonetic": {
+            "type": "text",
+            "analyzer": "phonetic_analyzer"
+          }
+        }
+      },
+      "fourthName": {
+        "type": "text",
+        "fields": {
+          "exact": { "type": "keyword" },
+          "phonetic": {
+            "type": "text",
+            "analyzer": "phonetic_analyzer"
+          }
+        }
+      },
+
+      "referenceNumber": { "type": "keyword" },
+      "comments1":       { "type": "text" },
+
+      "designationValue": {
+        "type": "text",
+        "fields": {
+          "exact": { "type": "keyword" },
+          "prefix": {
+            "type": "text",
+            "analyzer": "edge_ngram_analyzer",
+            "search_analyzer": "standard_lowercase"
+          },
+          "phonetic": {
+            "type": "text",
+            "analyzer": "phonetic_analyzer"
+          }
+        }
+      },
+
+      "gender": { "type": "keyword" },
+      "nationalityValue": { "type": "keyword" },
+      "titleValue": { "type": "keyword" },
+
+      "aliases": {
+        "type": "nested",
+        "properties": {
+          "aliasName": {
+            "type": "text",
+            "fields": {
+              "exact": { "type": "keyword" },
+              "prefix": {
+                "type": "text",
+                "analyzer": "edge_ngram_analyzer",
+                "search_analyzer": "standard_lowercase"
+              },
+              "phonetic": {
+                "type": "text",
+                "analyzer": "phonetic_analyzer"
+              }
+            }
+          },
+          "cityOfBirth":   { "type": "keyword" },
+          "countryOfBirth":{ "type": "keyword" },
+          "dateOfBirth":   { "type": "date", "format": "yyyy-MM-dd||yyyy/MM/dd||epoch_millis" }
+        }
+      },
+
+      "address": {
+        "properties": {
+          "country": { "type": "keyword" },
+          "city":    { "type": "keyword" },
+          "stateProvince": { "type": "keyword" },
+          "street":  { "type": "text" },
+          "zipCode": { "type": "keyword" }
+        }
+      },
+
+      "dateOfBirth": {
+        "properties": {
+          "year":     { "type": "keyword" },
+          "date":     { "type": "date", "format": "yyyy-MM-dd||yyyy/MM/dd||epoch_millis" },
+          "fromYear": { "type": "keyword" },
+          "toYear":   { "type": "keyword" }
+        }
+      },
+
+      "placeOfBirth": {
+        "properties": {
+          "country": { "type": "keyword" },
+          "city":    { "type": "keyword" },
+          "stateProvince": { "type": "keyword" },
+          "street":  { "type": "text" }
+        }
+      },
+
+      "documents": {
+        "type": "nested",
+        "properties": {
+          "typeOfDocument":  { "type": "keyword" },
+          "typeOfDocument2": { "type": "keyword" },
+          "number":          { "type": "keyword" },
+          "issuingCountry":  { "type": "keyword" }
+        }
+      },
+
+      "action": { "type": "keyword" },
+      "source": { "type": "keyword" }
+    }
+  }
+}

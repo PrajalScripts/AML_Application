@@ -1,0 +1,23 @@
+matchingFields:
+  - name: fullName
+    type: string
+    matchType: fuzzy
+    weight: 0.5
+    threshold: 0.8
+  - name: dateOfBirth
+    type: date
+    matchType: exact
+    weight: 0.3
+  - name: passportNumber
+    type: string
+    matchType: exact
+    weight: 0.2
+  - name: email
+    type: string
+    matchType: fuzzy
+    weight: 0.1
+  - name: phoneNumber
+    type: string
+    matchType: fuzzy
+    weight: 0.1
+threshold: 0.6

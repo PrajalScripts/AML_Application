@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: Screenig
+    weaviate:
+      base-url=http://localhost:8080:
+  elasticsearch:
+    endpoint: https://search-aml-accelerator-llrvijtgbt6hmnu3c7mbpa4kmm.aos.ap-south-1.on.aws
+    username: master
+    password: "YVUg!539e>Hm"

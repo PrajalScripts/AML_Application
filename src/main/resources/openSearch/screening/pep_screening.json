@@ -1,0 +1,77 @@
+{
+  "size": 5,
+  "min_score": 2,
+  "query": {
+    "function_score": {
+      "query": {
+        "bool": {
+          "should": [
+            {
+              "multi_match": {
+                "query": "{{NAME}}",
+                "fields": [
+                  "name^3",
+                  "name.exact^5",
+                  "name.prefix^2",
+                  "name.phonetic^3",
+                  "shortName^2",
+                  "shortName.phonetic^2"
+                ],
+                "fuzziness": "AUTO",
+                "minimum_should_match": "30%"
+              }
+            },
+            {
+              "multi_match": {
+                "query": "{{FATHER}}",
+                "fields": ["father", "father.exact^3", "father.phonetic^2"],
+                "fuzziness": "AUTO"
+              }
+            },
+            {
+              "multi_match": {
+                "query": "{{MOTHER}}",
+                "fields": ["mother", "mother.exact^3", "mother.phonetic^2"],
+                "fuzziness": "AUTO"
+              }
+            },
+            {
+              "term": { "pepId": { "value": "{{REFNO}}", "boost": 5 } }
+            },
+            {
+              "term": { "birthDate": { "value": "{{DOB}}", "boost": 4 } }
+            }
+          ]
+        }
+      },
+      "functions": [
+        { "filter": { "exists": { "field": "name" }}, "weight": 4 },
+        { "filter": { "exists": { "field": "father" }}, "weight": 2 },
+        { "filter": { "exists": { "field": "mother" }}, "weight": 1.5 },
+        { "filter": { "exists": { "field": "pepId" }}, "weight": 1 },
+        { "filter": { "exists": { "field": "birthDate" }}, "weight": 1 }
+      ],
+      "score_mode": "sum",
+      "boost_mode": "sum",
+      "max_boost": 10,
+      "min_score": 2,
+      "boost": 1
+    }
+  },
+  "rescore": {
+    "window_size": 10,
+    "query": {
+      "rescore_query": {
+        "function_score": {
+          "script_score": {
+            "script": {
+              "source": "double normalized = _score / 10; return normalized;"
+            }
+          }
+        }
+      },
+      "query_weight": 0,
+      "rescore_query_weight": 1
+    }
+  }
+}

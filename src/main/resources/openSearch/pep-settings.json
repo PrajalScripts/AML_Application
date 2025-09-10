@@ -1,0 +1,135 @@
+{
+  "settings": {
+    "analysis": {
+      "filter": {
+        "phonetic_filter": {
+          "type": "phonetic",
+          "encoder": "doublemetaphone",
+          "replace": false
+        }
+      },
+      "analyzer": {
+        "edge_ngram_analyzer": {
+          "tokenizer": "edge_ngram_tokenizer",
+          "filter": ["lowercase"]
+        },
+        "standard_lowercase": {
+          "tokenizer": "standard",
+          "filter": ["lowercase"]
+        },
+        "phonetic_analyzer": {
+          "tokenizer": "standard",
+          "filter": ["lowercase", "phonetic_filter"]
+        }
+      },
+      "tokenizer": {
+        "edge_ngram_tokenizer": {
+          "type": "edge_ngram",
+          "min_gram": 1,
+          "max_gram": 20,
+          "token_chars": ["letter", "digit"]
+        }
+      }
+    }
+  },
+  "mappings": {
+    "properties": {
+      "pepId": { "type": "keyword" },
+      "name": {
+        "type": "text",
+        "fields": {
+          "exact": { "type": "keyword" },
+          "prefix": {
+            "type": "text",
+            "analyzer": "edge_ngram_analyzer",
+            "search_analyzer": "standard_lowercase"
+          },
+          "phonetic": {
+            "type": "text",
+            "analyzer": "phonetic_analyzer"
+          }
+        }
+      },
+      "shortName": {
+        "type": "text",
+        "fields": {
+          "exact": { "type": "keyword" },
+          "prefix": {
+            "type": "text",
+            "analyzer": "edge_ngram_analyzer",
+            "search_analyzer": "standard_lowercase"
+          },
+          "phonetic": {
+            "type": "text",
+            "analyzer": "phonetic_analyzer"
+          }
+        }
+      },
+      "designation": {
+        "type": "text",
+        "fields": {
+          "exact": { "type": "keyword" },
+          "prefix": {
+            "type": "text",
+            "analyzer": "edge_ngram_analyzer",
+            "search_analyzer": "standard_lowercase"
+          },
+          "phonetic": {
+            "type": "text",
+            "analyzer": "phonetic_analyzer"
+          }
+        }
+      },
+      "party": {
+        "type": "text",
+        "fields": {
+          "exact": { "type": "keyword" }
+        }
+      },
+      "birthDate": { "type": "date" },
+      "gender": { "type": "keyword" },
+      "imageUrl": { "type": "keyword" },
+      "father": {
+        "type": "text",
+        "fields": {
+          "exact": { "type": "keyword" },
+          "phonetic": {
+            "type": "text",
+            "analyzer": "phonetic_analyzer"
+          }
+        }
+      },
+      "mother": {
+        "type": "text",
+        "fields": {
+          "exact": { "type": "keyword" },
+          "phonetic": {
+            "type": "text",
+            "analyzer": "phonetic_analyzer"
+          }
+        }
+      },
+      "spouse": {
+        "type": "text",
+        "fields": {
+          "exact": { "type": "keyword" },
+          "phonetic": {
+            "type": "text",
+            "analyzer": "phonetic_analyzer"
+          }
+        }
+      },
+      "relatives": {
+        "type": "text",
+        "fields": {
+          "exact": { "type": "keyword" },
+          "phonetic": {
+            "type": "text",
+            "analyzer": "phonetic_analyzer"
+          }
+        }
+      },
+      "source": { "type": "keyword" }
+    }
+  }
+}

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screening Project - Add Record</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Add Record</h1>
+            <p>Add new record to the system</p>
+            <button class="back-btn" onclick="window.location.href='home.html'">← Back to Home</button>
+        </header>
+
+        <div class="form-section">
+            <form id="addRecordForm" class="add-record-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="pepId">Record ID</label>
+                        <input type="text" id="pepId" name="pepId" placeholder="Enter record ID (optional)">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required placeholder="Enter full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="shortName">Short Name</label>
+                        <input type="text" id="shortName" name="shortName" placeholder="Enter short name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="father">Father's Name</label>
+                        <input type="text" id="father" name="father" placeholder="Enter father's name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="mother">Mother's Name</label>
+                        <input type="text" id="mother" name="mother" placeholder="Enter mother's name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="spouse">Spouse's Name</label>
+                        <input type="text" id="spouse" name="spouse" placeholder="Enter spouse's name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="designation">Designation</label>
+                        <input type="text" id="designation" name="designation" placeholder="Enter designation (comma separated)">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="party">Political Party</label>
+                        <input type="text" id="party" name="party" placeholder="Enter party (comma separated)">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="birthDate">Birth Date</label>
+                        <input type="date" id="birthDate" name="birthDate">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender">
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="imageUrl">Image URL</label>
+                        <input type="url" id="imageUrl" name="imageUrl" placeholder="Enter image URL">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="relatives">Relatives</label>
+                        <input type="text" id="relatives" name="relatives" placeholder="Enter relatives (comma separated)">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="source">Source</label>
+                        <input type="text" id="source" name="source" placeholder="Enter source">
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    <span class="btn-text">Add Record</span>
+                    <div class="spinner" id="spinner"></div>
+                </button>
+            </form>
+        </div>
+
+        <div class="success-section" id="successSection" style="display: none;">
+            <div class="success-message" id="successMessage"></div>
+        </div>
+
+        <div class="error-section" id="errorSection" style="display: none;">
+            <div class="error-message" id="errorMessage"></div>
+        </div>
+    </div>
+
+    <script src="add-record.js"></script>
+</body>
+</html>

@@ -1,9 +1,51 @@
 spring:
   application:
     name: Screenig
-    weaviate:
-      base-url=http://localhost:8080:
-  elasticsearch:
-    endpoint: https://search-aml-accelerator-llrvijtgbt6hmnu3c7mbpa4kmm.aos.ap-south-1.on.aws
-    username: master
-    password: "YVUg!539e>Hm"
+
+  #  elasticsearch:
+  #    endpoint: https://search-aml-accelerator-llrvijtgbt6hmnu3c7mbpa4kmm.aos.ap-south-1.on.aws
+  #    username: master
+  #    password: "YVUg!539e>Hm"
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/aml_data
+    username: postgres
+    password: root
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+qdrant:
+  host: localhost
+  port: 6334
+  collection:
+    name: pep-collection-v2
+
+excel:
+  text:
+    column: text
+  batch:
+    size: 100
+
+embedding:
+  service:
+    url: http://localhost:8000
+
+face:
+  embedding:
+    service:
+      url: http://localhost:5001
+
+  servlet:
+    multipart:
+      max-file-size: 500MB        # increase as needed
+      max-request-size: 500MB     # total request size

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screening Project</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Screening Project</h1>
+            <p>Search for Politically Exposed Persons</p>
+            <button class="back-btn" onclick="window.location.href='home.html'">← Back to Home</button>
+        </header>
+
+        <div class="search-section">
+            <form id="searchForm" class="search-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="shortName">Short Name</label>
+                        <input type="text" id="shortName" name="shortName" placeholder="Enter short name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="father">Father's Name</label>
+                        <input type="text" id="father" name="father" placeholder="Enter father's name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="mother">Mother's Name</label>
+                        <input type="text" id="mother" name="mother" placeholder="Enter mother's name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="spouse">Spouse's Name</label>
+                        <input type="text" id="spouse" name="spouse" placeholder="Enter spouse's name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="imageUrl">Image URL</label>
+                        <input type="url" id="imageUrl" name="imageUrl" placeholder="Enter image URL">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="topK">Top Results</label>
+                        <select id="topK" name="topK">
+                            <option value="3"> 3</option>
+                            <option value="5"> 5</option>
+                            <option value="15">15</option>
+                            <option value="20">20</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="submit" class="search-btn">
+                    <span class="btn-text">Search</span>
+                    <div class="spinner" id="spinner"></div>
+                </button>
+            </form>
+        </div>
+
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <div class="results-header">
+                <h2>Search Results</h2>
+                <button id="exportBtn" class="export-btn" onclick="exportResults()" style="display: none;">
+                    📊 Export to Excel
+                </button>
+            </div>
+            <div id="resultsContainer"></div>
+        </div>
+
+        <div class="error-section" id="errorSection" style="display: none;">
+            <div class="error-message" id="errorMessage"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

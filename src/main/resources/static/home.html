@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screening Project</title>
+    <link rel="stylesheet" href="home-styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Screening Project</h1>
+            <p>Politically Exposed Persons Screening System</p>
+        </header>
+
+        <div class="navigation-section">
+            <div class="nav-cards">
+                <div class="nav-card" onclick="navigateTo('add-record.html')">
+                    <div class="card-icon">📝</div>
+                    <h3>Add Record</h3>
+                    <p>Add new records to the system</p>
+                </div>
+
+                <div class="nav-card" onclick="navigateTo('upload.html')">
+                    <div class="card-icon">📤</div>
+                    <h3>Upload</h3>
+                    <p>Upload Excel files with data</p>
+                </div>
+
+                <div class="nav-card" onclick="navigateTo('index.html')">
+                    <div class="card-icon">🔍</div>
+                    <h3>Screening</h3>
+                    <p>Search and match records</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function navigateTo(page) {
+            window.location.href = page;
+        }
+    </script>
+</body>
+</html>

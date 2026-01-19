@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+sentence-transformers
+torch
+transformers
+pydantic
+numpy
+scikit-learn
+requests
+deep-translator

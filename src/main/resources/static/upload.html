@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screening Project - Upload</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Screening Project - Upload</h1>
+            <p>Upload Excel files containing data</p>
+            <button class="back-btn" onclick="window.location.href='home.html'">← Back to Home</button>
+        </header>
+
+        <div class="upload-section">
+            <form id="uploadForm" class="upload-form">
+                <div class="file-upload-area" id="fileUploadArea">
+                    <div class="upload-icon">📁</div>
+                    <h3>Drag & Drop Excel File</h3>
+                    <p>or click to browse</p>
+                    <input type="file" id="fileInput" name="file" accept=".xlsx,.xls" hidden>
+                    <div class="file-info" id="fileInfo" style="display: none;">
+                        <span id="fileName"></span>
+                        <button type="button" id="removeFile" class="remove-btn">×</button>
+                    </div>
+                </div>
+                
+                <button type="submit" class="upload-btn" disabled>
+                    <span class="btn-text">Upload File</span>
+                    <div class="spinner" id="spinner"></div>
+                </button>
+            </form>
+        </div>
+
+        <div class="success-section" id="successSection" style="display: none;">
+            <div class="success-message" id="successMessage"></div>
+        </div>
+
+        <div class="error-section" id="errorSection" style="display: none;">
+            <div class="error-message" id="errorMessage"></div>
+        </div>
+
+        <div class="info-section">
+            <h3>File Requirements:</h3>
+            <ul>
+                <li>Excel files (.xlsx, .xls) only</li>
+                <li>Maximum file size: 10MB</li>
+                <li>Required columns: Name, Short Name, Father, Mother, Spouse</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="upload.js"></script>
+</body>
+</html>
